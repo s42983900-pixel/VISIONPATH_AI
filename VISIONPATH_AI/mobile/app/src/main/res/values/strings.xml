@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">VisionPath AI</string>
+    <string name="safety_notice">VisionPath AI is a navigation aid. It does not replace a white cane or guide dog. Be extra careful near roads and stairs.</string>
+    <string name="login_title">Sign in to VisionPath AI</string>
+    <string name="email">Email address</string>
+    <string name="password">Password, at least 8 characters</string>
+    <string name="name">Your name, needed only to register</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register">Create account</string>
+    <string name="home_title">VisionPath AI home</string>
+    <string name="scan">Scan surroundings</string>
+    <string name="read_text">Read text</string>
+    <string name="navigate">Navigate to a place</string>
+    <string name="voice_command">Voice command</string>
+    <string name="emergency">Emergency. Press and hold</string>
+    <string name="sign_out">Sign out</string>
+    <string name="pause_resume">Pause or resume scanning</string>
+    <string name="start_nav">Start navigation</string>
+    <string name="stop_nav">Stop navigation</string>
+    <string name="repeat_instruction">Repeat instruction</string>
+    <string name="next_point">I reached this point</string>
+    <string name="ar_overlay">Show camera and arrow overlay</string>
+</resources>

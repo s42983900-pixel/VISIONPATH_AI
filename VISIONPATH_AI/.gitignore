@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+venv/
+*.db
+.env
+# Node
+node_modules/
+dist/
+# Android
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+.idea/
+*.iml
+# Large model files are added by hand
+*.tflite

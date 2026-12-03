@@ -1,0 +1,16 @@
+{
+  "name": "Sample college block",
+  "nodes": [
+    {"id": "Main entrance", "x": 0,  "y": 0},
+    {"id": "Corridor junction", "x": 0, "y": 12},
+    {"id": "Library", "x": -8, "y": 12},
+    {"id": "Room 101", "x": 10, "y": 12},
+    {"id": "Staircase", "x": 10, "y": 20}
+  ],
+  "edges": [
+    ["Main entrance", "Corridor junction"],
+    ["Corridor junction", "Library"],
+    ["Corridor junction", "Room 101"],
+    ["Room 101", "Staircase"]
+  ]
+}

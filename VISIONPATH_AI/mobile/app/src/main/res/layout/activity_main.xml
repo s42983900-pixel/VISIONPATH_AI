@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView style="@style/BigText" android:id="@+id/tvWelcome" android:textSize="28sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/home_title" android:accessibilityHeading="true" />
+        <Button android:id="@+id/btnScan" style="@style/BigButton" android:text="@string/scan" />
+        <Button android:id="@+id/btnRead" style="@style/BigButton" android:text="@string/read_text" />
+        <Button android:id="@+id/btnNavigate" style="@style/BigButton" android:text="@string/navigate" />
+        <Button android:id="@+id/btnContacts" style="@style/BigButton" android:text="Emergency contacts" />
+        <Button android:id="@+id/btnVoice" style="@style/BigButton" android:text="@string/voice_command" />
+        <Button android:id="@+id/btnEmergency" style="@style/BigButton" android:text="@string/emergency"
+            android:backgroundTint="@color/vp_white" />
+        <Button android:id="@+id/btnSignOut" style="@style/BigButton" android:text="@string/sign_out" />
+    </LinearLayout>
+</ScrollView>

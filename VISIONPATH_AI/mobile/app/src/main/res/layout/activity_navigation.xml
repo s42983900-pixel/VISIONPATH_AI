@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <FrameLayout android:id="@+id/arFrame" android:layout_width="match_parent" android:layout_height="260dp">
+            <androidx.camera.view.PreviewView android:id="@+id/previewView"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+            <com.visionpath.ai.ar_navigation.DirectionArrowView android:id="@+id/arrow"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/tvInstruction" style="@style/BigText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="24sp" android:padding="8dp"
+            android:accessibilityLiveRegion="polite" android:text="Choose a destination" />
+        <TextView android:id="@+id/tvArStatus" style="@style/BigText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp" />
+
+        <Spinner android:id="@+id/spLocation" android:layout_width="match_parent"
+            android:layout_height="64dp" android:contentDescription="Destination place" />
+        <Spinner android:id="@+id/spPoint" android:layout_width="match_parent"
+            android:layout_height="64dp" android:contentDescription="Destination point inside the building"
+            android:visibility="gone" />
+        <CheckBox android:id="@+id/cbAr" style="@style/BigText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="56dp" android:checked="true"
+            android:text="@string/ar_overlay" />
+
+        <Button android:id="@+id/btnStart" style="@style/BigButton" android:text="@string/start_nav" />
+        <Button android:id="@+id/btnRepeat" style="@style/BigButton" android:text="@string/repeat_instruction" />
+        <Button android:id="@+id/btnNextPoint" style="@style/BigButton" android:text="@string/next_point"
+            android:visibility="gone" />
+        <Button android:id="@+id/btnStop" style="@style/BigButton" android:text="@string/stop_nav" />
+        <Button android:id="@+id/btnEmergency" style="@style/BigButton" android:text="@string/emergency"
+            android:backgroundTint="@color/vp_white" />
+    </LinearLayout>
+</ScrollView>

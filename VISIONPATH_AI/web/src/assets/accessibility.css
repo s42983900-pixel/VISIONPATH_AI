@@ -1,0 +1,130 @@
+/* VisionPath AI dashboard - accessibility-first design system.
+   Targets WCAG 2.2 AA; the two high-contrast themes meet AAA (7:1+). */
+
+:root, [data-theme="light"] {
+  --bg: #ffffff; --surface: #f3f5f8; --text: #14181f; --muted: #3f4a5c;
+  --link: #0b3d91; --border: #5a6678; --focus: #b45309;
+  --btn-bg: #0b3d91; --btn-text: #ffffff;
+  --ok: #0a5a2a; --warn: #7a4a00; --bad: #8a1010;
+}
+[data-theme="dark"] {
+  --bg: #12151b; --surface: #1c212b; --text: #f1f4f9; --muted: #c3cbd8;
+  --link: #8ab4ff; --border: #8d99ad; --focus: #ffd166;
+  --btn-bg: #8ab4ff; --btn-text: #0b1220;
+  --ok: #7ee2a1; --warn: #ffd166; --bad: #ff9a9a;
+}
+[data-theme="contrast-yellow"] {            /* yellow on black = 19.6:1 */
+  --bg: #000000; --surface: #000000; --text: #ffff00; --muted: #ffff00;
+  --link: #ffff00; --border: #ffff00; --focus: #00ffff;
+  --btn-bg: #ffff00; --btn-text: #000000;
+  --ok: #ffff00; --warn: #ffff00; --bad: #ffff00;
+}
+[data-theme="contrast-navy"] {              /* white on navy = 16:1 */
+  --bg: #001f4d; --surface: #001f4d; --text: #ffffff; --muted: #ffffff;
+  --link: #ffffff; --border: #ffffff; --focus: #ffd400;
+  --btn-bg: #ffffff; --btn-text: #001f4d;
+  --ok: #ffffff; --warn: #ffffff; --bad: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { --line-spacing: 1.6; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem; line-height: var(--line-spacing);
+  overflow-wrap: anywhere;                   /* no horizontal scroll at 200% zoom */
+}
+h1 { font-size: 1.8rem; margin: 1rem 0; }
+h1:focus { outline: none; }
+h2 { font-size: 1.35rem; margin-top: 2rem; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 0.2em; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Visible focus on everything interactive */
+:focus-visible { outline: 0.25rem solid var(--focus); outline-offset: 0.15rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--btn-bg); color: var(--btn-text); padding: 0.75rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+header, nav, main, footer { max-width: 72rem; margin: 0 auto; padding: 0.5rem 1rem; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; border-bottom: 2px solid var(--border); }
+.brand { font-size: 1.4rem; font-weight: 700; margin: 0; margin-right: auto; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0.5rem 0; }
+nav a { display: inline-block; padding: 0.6rem 0.9rem; border: 2px solid var(--border); border-radius: 0.4rem; text-decoration: none; font-weight: 600; }
+nav a[aria-current="page"] { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+footer { border-top: 2px solid var(--border); margin-top: 3rem; color: var(--muted); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  background: var(--btn-bg); color: var(--btn-text); border: 2px solid var(--btn-bg);
+  border-radius: 0.4rem; padding: 0.6rem 1rem; min-height: 2.75rem; cursor: pointer; font-weight: 600;
+}
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+  width: 100%; background: var(--bg); border: 2px solid var(--border); border-radius: 0.4rem;
+  padding: 0.6rem; min-height: 2.75rem; margin-top: 0.25rem;
+}
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; margin-right: 0.5rem; accent-color: var(--btn-bg); }
+input[type="range"] { width: 100%; }
+fieldset { border: 2px solid var(--border); border-radius: 0.4rem; margin: 0 0 1rem; }
+.form { display: grid; gap: 1rem; max-width: 36rem; }
+.form label, .field { display: block; font-weight: 600; }
+.row { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; flex-wrap: wrap; }
+
+.settings { position: relative; }
+.panel { position: absolute; right: 0; z-index: 5; width: min(26rem, 90vw); background: var(--surface); border: 3px solid var(--border); border-radius: 0.5rem; padding: 1rem; margin-top: 0.4rem; }
+
+.notice, .alert { border: 3px solid var(--border); border-left-width: 1rem; padding: 0.75rem 1rem; border-radius: 0.4rem; background: var(--surface); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+.stat { border: 2px solid var(--border); border-radius: 0.5rem; padding: 1rem; background: var(--surface); }
+.stat-value { display: block; font-size: 2rem; font-weight: 800; }
+.stat-label { display: block; color: var(--muted); }
+
+/* Status badges: colour + icon + text + (optional) pattern, never colour alone */
+.badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 0.4rem; border: 2px solid currentColor; font-weight: 700; white-space: nowrap; }
+.badge-ok { color: var(--ok); }
+.badge-warn { color: var(--warn); border-style: dashed; }
+.badge-bad { color: var(--bad); border-style: double; border-width: 4px; }
+[data-patterns="on"] .badge-ok { background-image: none; }
+[data-patterns="on"] .badge-warn { background-image: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, currentColor 18%, transparent) 6px 8px); }
+[data-patterns="on"] .badge-bad { background-image: repeating-linear-gradient(0deg, transparent 0 5px, color-mix(in srgb, currentColor 25%, transparent) 5px 7px); }
+
+table.data { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+table.data caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
+table.data th, table.data td { border: 2px solid var(--border); padding: 0.6rem; text-align: left; vertical-align: top; }
+table.data th { background: var(--surface); }
+
+.bars { list-style: none; padding: 0; }
+.bars li { display: grid; grid-template-columns: 12rem 1fr; gap: 0.75rem; align-items: center; margin: 0.4rem 0; }
+meter { width: 100%; height: 1.5rem; }
+.status-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; }
+.status-list dt { font-weight: 700; } .status-list dd { margin: 0; }
+
+/* Reflow: stack tables as cards on narrow screens or at 200% zoom */
+@media (max-width: 48em) {
+  table.data thead { position: absolute; left: -9999px; }
+  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data tr { border: 2px solid var(--border); border-radius: 0.5rem; margin-bottom: 1rem; }
+  table.data td { border: 0; border-bottom: 1px solid var(--border); }
+  table.data td::before { content: attr(data-label) ": "; font-weight: 700; }
+  .bars li { grid-template-columns: 1fr; }
+  .panel { position: static; width: 100%; }
+}
+
+/* Zero-clutter focus mode: single column, large targets, generous spacing, no motion */
+[data-focus="on"] header, [data-focus="on"] nav, [data-focus="on"] main, [data-focus="on"] footer { max-width: 40rem; }
+[data-focus="on"] body { font-size: 1.15rem; }
+[data-focus="on"] button, [data-focus="on"] nav a { min-height: 3.5rem; padding: 0.9rem 1.4rem; font-size: 1.15rem; }
+[data-focus="on"] nav ul { flex-direction: column; }
+[data-focus="on"] .stats { grid-template-columns: 1fr; }
+[data-focus="on"] main { padding-top: 2rem; padding-bottom: 2rem; }
+[data-focus="on"] table.data thead { position: absolute; left: -9999px; }
+[data-focus="on"] table.data, [data-focus="on"] table.data tbody, [data-focus="on"] table.data tr, [data-focus="on"] table.data td { display: block; width: 100%; }
+[data-focus="on"] table.data tr { border: 2px solid var(--border); margin-bottom: 1rem; }
+[data-focus="on"] table.data td::before { content: attr(data-label) ": "; font-weight: 700; }
+[data-focus="on"] * { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .badge, button { border: 2px solid ButtonText; } }

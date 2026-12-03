@@ -1,0 +1,6 @@
+<resources>
+    <color name="vp_black">#000000</color>
+    <color name="vp_yellow">#FFFF00</color>
+    <color name="vp_white">#FFFFFF</color>
+    <color name="vp_navy">#001F4D</color>
+</resources>

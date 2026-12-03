@@ -1,0 +1,23 @@
+<resources>
+    <!-- High-contrast default: yellow on black, large text. -->
+    <style name="Theme.VisionPath" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/vp_black</item>
+        <item name="android:textColor">@color/vp_yellow</item>
+        <item name="colorPrimary">@color/vp_yellow</item>
+        <item name="colorOnPrimary">@color/vp_black</item>
+        <item name="android:statusBarColor">@color/vp_black</item>
+    </style>
+    <style name="BigButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">80dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="backgroundTint">@color/vp_yellow</item>
+        <item name="android:textColor">@color/vp_black</item>
+    </style>
+    <style name="BigText">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/vp_yellow</item>
+    </style>
+</resources>
