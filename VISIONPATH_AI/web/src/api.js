@@ -1,4 +1,5 @@
 
+
 const BASE =
   import.meta.env.VITE_API_URL ||
   "https://visionpath-ai-backend.onrender.com";
@@ -23,7 +24,6 @@ export function setToken(t) {
 
 export async function api(path, { method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
-
   const token = getToken();
 
   if (token) {

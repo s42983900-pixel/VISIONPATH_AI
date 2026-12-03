@@ -10,6 +10,7 @@ import Locations from "./pages/Locations.jsx";
 import Detections from "./pages/Detections.jsx";
 import Emergency from "./pages/Emergency.jsx";
 import Status from "./pages/Status.jsx";
+import VoiceCommands from "./components/VoiceCommands.jsx";
 
 const PAGES = {
   dashboard: ["Dashboard", Dashboard],
@@ -69,6 +70,8 @@ export default function App() {
           </ul>
         </nav>
       )}
+      {user && <VoiceCommands />}
+      
       <main id="main">
         {checking ? <p role="status">Checking your session…</p>
           : user ? <Page key={label} /> : <Login onLogin={setUser} />}
